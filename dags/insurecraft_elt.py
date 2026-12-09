@@ -49,7 +49,7 @@ DBT_ENV = {
 
 
 @dag(
-    dag_id=f"Amosh_insurecraft_elt",
+    dag_id=f"{USERNAME}_insurecraft_elt",
     schedule=None,  # you trigger it by hand: a schedule would run it every night against the shared database
     start_date=pendulum.datetime(2026, 11, 1, tz="Europe/London"),
     catchup=False,  # set explicitly: the default differs between Airflow 2 and 3
@@ -66,22 +66,6 @@ def insurecraft_elt():
 
     # TODO 1: tasks for extract_load_payments, extract_load_policyholders and lookup_load_postcodes,
     #         following the pattern above.
-    @task
-    def extract_load_payments():
-        from insurecraft_etl import elt_tasks
-        return elt_tasks.extract_load_payments()
-
-    @task
-    def extract_load_policyholders():
-        from insurecraft_etl import elt_tasks
-        return elt_tasks.extract_load_policyholders()
-
-
-    @task
-    def lookup_load_postcodes():
-        from insurecraft_etl import elt_tasks
-        return elt_tasks.lookup_load_postcodes()
-
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
@@ -89,15 +73,9 @@ def insurecraft_elt():
 
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
 
-
+    claims = extract_load_claims()
     # TODO 4: dependencies. Postcodes can only be looked up after policyholders are loaded.
     #         dbt_build waits for every load; reconcile runs after dbt_build.
-
-    claims = extract_load_claims()
-    payments = extract_load_payments()
-    policyholders =  extract_load_policyholders()
-    postcodes = lookup_load_postcodes()
-    policyholders >> postcodes
 
 
 insurecraft_elt()
