@@ -20,10 +20,21 @@ standardised as (
             when 'subsidence'        then 'Subsidence'
         end as peril,
         claim_type,
-        status,  -- TODO: map to Open / Settled / Declined / Closed / Reopened the same way ('clsd' means Closed)
+        -- TODO: map to Open / Settled / Declined / Closed / Reopened the same way ('clsd' means Closed)
+        CASE WHEN LOWER(TRIM(status)) = 'clsd' THEN 'Closed' WHEN status = '?' THEN 'Unknown' ELSE INITCAP(TRIM(status)) END AS status,
         description
     from source
 )
 
 -- TODO: keep only valid claims (same rules as week 3), then keep one row per claim_id
-select * from standardised
+select distinct on (claim_id) *
+from standardised
+where claim_id is not null
+    and policy_id is not null
+    and peril is not null
+    and status is not null
+    and loss_date is not null
+    and reported_date is not null
+    and reported_date >= loss_date
+    and (closed_date is null or closed_date >= reported_date)
+order by claim_id, reported_date asc, closed_date asc nulls last

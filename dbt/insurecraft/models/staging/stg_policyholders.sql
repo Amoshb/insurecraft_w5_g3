@@ -8,4 +8,11 @@
   This hint is a Jinja comment on purpose: dbt would run the macros inside an ordinary -- comment.
 #}
 
-select 1 as todo  -- TODO: replace this line
+
+select distinct on (policy_id)
+    policy_id,
+    {{ tidy('product') }} as product,
+    {{ normalise_postcode('postcode') }} as postcode
+from {{ source('insurecraft_raw', 'raw_policyholders') }}
+where policy_id is not null
+order by policy_id, _source_row asc
