@@ -21,7 +21,7 @@ standardised as (
         end as peril,
         claim_type,
         -- TODO: map to Open / Settled / Declined / Closed / Reopened the same way ('clsd' means Closed)
-        CASE WHEN LOWER(TRIM(status)) = 'clsd' THEN 'Closed' WHEN status = '?' THEN 'Unknown' ELSE INITCAP(TRIM(status)) END AS status,
+        CASE WHEN LOWER(TRIM(status)) = 'clsd' THEN 'Closed' ELSE INITCAP(TRIM(status)) END AS status,
         description
     from source
 )
@@ -36,5 +36,6 @@ where claim_id is not null
     and loss_date is not null
     and reported_date is not null
     and reported_date >= loss_date
+    and lower(trim(status)) not in ('?', 'unknown')
     and (closed_date is null or closed_date >= reported_date)
 order by claim_id, reported_date asc, closed_date asc nulls last
