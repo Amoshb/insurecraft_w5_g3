@@ -17,6 +17,6 @@ models:
       data_tests:
         - accepted_values:
             arguments:
-                values: ["Open", "Settled", "Declined", "Closed", "Reopened", "Unknown"]
+                values: ["Open", "Settled", "Declined", "Closed", "Reopened"]
     - name: total_paid
       data_tests: [not_null]
