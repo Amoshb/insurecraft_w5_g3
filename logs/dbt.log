@@ -1,0 +1,32 @@
+[0m14:27:14.225887 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7251099e3110>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725107698380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725106c1ee70>]}
+
+
+============================== 14:27:14.236396 | bf4ffcc4-85e7-436d-829a-2c01a2903b61 ==============================
+[0m14:27:14.236396 [info ] [MainThread]: Running with dbt=1.12.8
+[0m14:27:14.240687 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'printer_width': '80', 'no_print': 'None', 'write_json': 'True', 'log_cache_events': 'False', 'log_format': 'default', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'invocation_command': 'dbt build --profiles-dir . --select stg_policyholder.sql', 'log_path': 'logs', 'cache_selected_only': 'False', 'introspect': 'True', 'debug': 'False', 'hints_enabled': 'True', 'static_parser': 'True', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'target_path': 'None', 'empty': 'False', 'profiles_dir': '.', 'fail_fast': 'False', 'indirect_selection': 'eager', 'warn_error': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m14:27:14.246362 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /dags/student05/insurecraft_w5_g3/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m14:27:14.253694 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.39364287, "process_in_blocks": "0", "process_kernel_time": 0.387833, "process_mem_max_rss": "110124", "process_out_blocks": "8", "process_user_time": 4.188208}
+[0m14:27:14.254998 [debug] [MainThread]: Command `dbt build` failed at 14:27:14.254715 after 0.40 seconds
+[0m14:27:14.256791 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7251075b7d40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7251069c2210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725107585850>]}
+[0m14:27:14.257771 [debug] [MainThread]: Flushing usage events
+[0m14:27:14.718346 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:28:23.959352 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f11ce270>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f378ee70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f1166000>]}
+
+
+============================== 14:28:23.964819 | efbe386d-31b3-4815-88c8-f5583519daac ==============================
+[0m14:28:23.964819 [info ] [MainThread]: Running with dbt=1.12.8
+[0m14:28:23.965866 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'hints_enabled': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'invocation_command': 'dbt build --profiles-dir .', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'log_path': 'logs', 'fail_fast': 'False', 'log_format': 'default', 'maximum_seed_size_mib': '1', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'debug': 'False', 'log_cache_events': 'False', 'target_path': 'None', 'introspect': 'True', 'quiet': 'False', 'no_print': 'None', 'warn_error': 'None', 'indirect_selection': 'eager', 'profiles_dir': '.'}
+[0m14:28:23.967616 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /dags/student05/insurecraft_w5_g3/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m14:28:23.969874 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.18616852, "process_in_blocks": "0", "process_kernel_time": 0.290944, "process_mem_max_rss": "110012", "process_out_blocks": "16", "process_user_time": 3.050583}
+[0m14:28:23.970760 [debug] [MainThread]: Command `dbt build` failed at 14:28:23.970584 after 0.19 seconds
+[0m14:28:23.971392 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f141d9a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f11cd6a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7307f11ce270>]}
+[0m14:28:23.971999 [debug] [MainThread]: Flushing usage events
+[0m14:28:24.348103 [debug] [MainThread]: An error was encountered while trying to flush usage events
