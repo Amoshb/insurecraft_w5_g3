@@ -226,7 +226,7 @@ git clone https://github.com/Amoshb/insurecraft_w5_g3.git
 cd insurecraft_w5_g3
 ```
 
-Switch to the team's completed project branch if required.
+Switch to the cp3-elt-start branch.
 
 ### 2. Configure the Environment
 
