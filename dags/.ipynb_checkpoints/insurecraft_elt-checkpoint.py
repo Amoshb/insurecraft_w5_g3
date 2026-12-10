@@ -94,6 +94,10 @@ def insurecraft_elt():
          append_env=True
     ) 
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    @task
+    def reconcile_task():
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.reconcile()
 
 
     # TODO 4: dependencies. Postcodes can only be looked up after policyholders are loaded.
@@ -103,8 +107,10 @@ def insurecraft_elt():
     payments = extract_load_payments()
     policyholders =  extract_load_policyholders()
     postcodes = lookup_load_postcodes()
+    reconcile = reconcile_task()
     policyholders >> postcodes
     [claims, payments, postcodes] >> dbt_build
+    dbt_build >> reconcile
 
 
 insurecraft_elt()
