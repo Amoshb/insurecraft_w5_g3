@@ -6,8 +6,8 @@ Airflow extracts and loads; dbt transforms. Read `docs/brief.md`.
 
 # InsureCraft ELT Pipeline
 ## Project Overview
-Redesign the Week 3 ETL pipeline using an ELT architecture, so that the new pipeline loads the raw data into the database first and then performs transformations using dbt. Rather tat transforming data in Python before loading it into PostgreSQL.
-Airflow is used to orchestrate the pipeline, manage task dependencies and monitor eecution.
+Redesign the Week 3 ETL pipeline using an ELT architecture, so that the new pipeline loads the raw data into the database first and then performs transformations using dbt. Rather than transforming data in Python before loading it into PostgreSQL.
+Airflow is used to orchestrate the pipeline, manage task dependencies and monitor execution.
 From Week 3, the same data sources and rules were used to get an equivalent `claims_summary` table
 
 ## Technologies Used
