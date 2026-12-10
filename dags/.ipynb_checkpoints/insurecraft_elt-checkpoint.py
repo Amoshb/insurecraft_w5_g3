@@ -49,7 +49,7 @@ DBT_ENV = {
 
 
 @dag(
-    dag_id=f"Amosh_insurecraft_elt",
+    dag_id=f"sari_insurecraft_elt",
     schedule=None,  # you trigger it by hand: a schedule would run it every night against the shared database
     start_date=pendulum.datetime(2026, 11, 1, tz="Europe/London"),
     catchup=False,  # set explicitly: the default differs between Airflow 2 and 3
