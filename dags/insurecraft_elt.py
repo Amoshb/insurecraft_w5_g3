@@ -12,7 +12,7 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
-
+import logging
 import pendulum
 from dotenv import load_dotenv
 
@@ -29,6 +29,8 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))   # Airflow only adds /dags to the path: this lets the tasks import insurecraft_etl
 REPO_ROOT = HERE.parents[1]            # the folder that holds .env, dags/ and dbt/
 load_dotenv(REPO_ROOT / ".env")        # the sandbox does not set the database variables for you
+
+log = logging.getLogger(__name__)
 
 try:   # in the sandbox your folder name is your username: /dags/<username>/...
     USERNAME = HERE.relative_to("/dags").parts[0]
@@ -47,13 +49,27 @@ DBT_ENV = {
     "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
 }
 
+def notify_owner(context):
+    ti = context["ti"]
 
+    log.warning(
+        "ALERT for the data owner: InsureCraft pipeline failed. "
+        "DAG: %s, Task: %s, Run: %s",
+        ti.dag_id,
+        ti.task_id,
+        ti.run_id
+    )
+    
 @dag(
-    dag_id=f"sari_insurecraft_elt",
+    dag_id=f"{USERNAME}_insurecraft_elt",
     schedule=None,  # you trigger it by hand: a schedule would run it every night against the shared database
     start_date=pendulum.datetime(2026, 11, 1, tz="Europe/London"),
     catchup=False,  # set explicitly: the default differs between Airflow 2 and 3
-    default_args={"owner": USERNAME, "retries": 0},
+    default_args={
+        "owner": USERNAME, 
+        "retries": 0,
+        "on_failure_callback": notify_owner
+    },
     tags=["insurecraft", "through-line"],
 )
 def insurecraft_elt():
